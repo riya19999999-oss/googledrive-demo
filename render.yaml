@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: googledrive-demo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DEVELOPER_PASSWORD
+        sync: false
+      - key: GOOGLE_APPS_SCRIPT_URL
+        value: https://script.google.com/macros/s/AKfycbyeb3idX289OPtyhQ8ptD-jJIzXqnIxi_Oc-_-acJg6ztQ-6xZhuLaG-Vs-ckDBLY09uQ/exec
+      - key: GOOGLE_AUTOMATION_SECRET
+        sync: false
