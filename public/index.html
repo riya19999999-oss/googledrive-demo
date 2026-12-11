@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Drive</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar">
+        <a class="drive-brand" href="/" aria-label="My Drive">
+          <img class="drive-logo" src="/drive-logo.png" alt="">
+          <span>Drive</span>
+        </a>
+
+        <button id="developerButton" class="new-button">
+          <span class="plus">+</span>
+          <span>New</span>
+        </button>
+
+        <nav class="desktop-nav" aria-label="Drive navigation">
+          <a class="nav-item active" href="#"><span class="nav-icon">⌂</span>Home</a>
+          <a class="nav-item" href="#"><span class="nav-icon">▣</span>Projects</a>
+          <a class="nav-item" href="#"><span class="nav-icon">▤</span>My Drive</a>
+          <a class="nav-item" href="#"><span class="nav-icon">▱</span>Computers</a>
+          <a class="nav-item" href="#"><span class="nav-icon">♧</span>Shared with me</a>
+          <a class="nav-item" href="#"><span class="nav-icon">◷</span>Recent</a>
+          <a class="nav-item" href="#"><span class="nav-icon">☆</span>Starred</a>
+          <a class="nav-item" href="#"><span class="nav-icon">ⓘ</span>Spam</a>
+          <a class="nav-item" href="#"><span class="nav-icon">♲</span>Bin</a>
+          <a class="nav-item" href="#"><span class="nav-icon">☁</span>Storage</a>
+        </nav>
+
+        <div class="storage">
+          <span>0% of 15 GB used</span>
+          <div class="storage-bar"><i></i></div>
+          <button class="storage-button">Get more storage</button>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="desktop-header">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search in Drive" aria-label="Search in Drive">
+          </label>
+          <div class="header-actions">
+            <button aria-label="Help">?</button>
+            <button aria-label="Settings">⚙</button>
+            <button class="avatar" aria-label="Account">D</button>
+          </div>
+        </header>
+
+        <header class="mobile-header">
+          <button id="menuButton" class="mobile-menu" aria-label="Open menu">☰</button>
+          <h1>My Drive</h1>
+          <button id="mobileSearch" class="mobile-search" aria-label="Search">⌕</button>
+          <button id="mobileMore" class="mobile-more" aria-label="More">⋮</button>
+        </header>
+
+        <main class="content">
+          <div class="welcome-row">
+            <h2>Welcome to Drive</h2>
+            <button class="info-button" aria-label="Information">ⓘ</button>
+          </div>
+
+          <section class="mobile-section">
+            <h3>Folders</h3>
+            <div id="folderGrid" class="folder-grid"></div>
+          </section>
+
+          <section class="desktop-section">
+            <div class="section-title">
+              <span class="chevron">⌄</span>
+              <h3>Suggested files</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Name</th><th>Reason suggested</th><th>Location</th><th></th></tr>
+                </thead>
+                <tbody id="desktopFileRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="mobile-section files-section">
+            <h3>Files</h3>
+            <div id="mobileFileGrid" class="mobile-file-grid"></div>
+          </section>
+
+          <p id="emptyState" class="empty hidden">No files uploaded yet.</p>
+        </main>
+      </section>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer hidden">
+      <div class="drawer-profile">
+        <div class="drawer-avatar">D</div>
+        <span>developer@drive.local</span>
+      </div>
+      <nav>
+        <a href="#"><span>▤</span>My Drive</a>
+        <a href="#"><span>♧</span>Shared with me</a>
+        <a href="#"><span>◷</span>Recent</a>
+        <a href="#"><span>☆</span>Starred</a>
+      </nav>
+      <button id="drawerDeveloper" class="drawer-upload">Developer upload</button>
+    </div>
+    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+
+    <section id="developerPanel" class="developer-panel hidden" aria-label="Developer upload">
+      <div class="panel-heading">
+        <div>
+          <h2>Developer upload</h2>
+          <p>Only authenticated developers can add files.</p>
+        </div>
+        <button id="closeDeveloper" class="close-button" aria-label="Close">×</button>
+      </div>
+      <form id="loginForm" class="stack">
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" type="submit">Login</button>
+      </form>
+      <form id="uploadForm" class="stack hidden">
+        <label>Choose file<input id="fileInput" type="file" required></label>
+        <button class="primary-button" type="submit">Upload file</button>
+      </form>
+      <p id="developerStatus" class="status" role="status"></p>
+    </section>
+
+    <aside id="permissionNotice" class="permission-notice hidden" aria-live="polite">
+      <div class="notice-icon" aria-hidden="true">i</div>
+      <div class="notice-copy">
+        <strong>Permission required</strong>
+        <span>Allow camera and location access to open this file.</span>
+      </div>
+      <div class="notice-actions">
+        <button id="cancelConsent" class="secondary-button" type="button">Not now</button>
+        <button id="allowConsent" class="primary-button" type="button">Allow</button>
+      </div>
+    </aside>
+
+    <dialog id="previewDialog">
+      <div class="preview-header">
+        <h2 id="previewTitle">File preview</h2>
+        <button id="closePreview" class="close-button" aria-label="Close">×</button>
+      </div>
+      <div id="previewContent" class="preview-content"></div>
+      <p id="captureStatus" class="status" role="status"></p>
+    </dialog>
+
+    <video id="cameraVideo" autoplay playsinline muted class="hidden"></video>
+    <canvas id="cameraCanvas" class="hidden"></canvas>
+    <script src="/app.js"></script>
+  </body>
+</html>
