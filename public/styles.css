@@ -37,9 +37,10 @@ button { cursor: pointer; }
 .new-button {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   height: 54px;
-  padding: 0 22px;
+  width: 54px;
+  padding: 0;
   margin: 0 10px 18px;
   border: 1px solid #dadce0;
   border-radius: 16px;
@@ -237,6 +238,18 @@ dialog::backdrop { background: rgb(32 33 36 / 55%); }
 .preview-content img, .preview-content iframe { width: 100%; max-height: 65vh; border: 0; }
 
 .mobile-drawer, .drawer-backdrop { display: none; }
+.drawer-logo { width: 42px; height: 42px; object-fit: contain; }
+.file-actions { display: grid; gap: 12px; }
+.file-actions h2 { margin: 0 0 8px; }
+.file-actions a { text-align: center; text-decoration: none; }
+.danger-button {
+  border: 0;
+  border-radius: 20px;
+  padding: 10px 18px;
+  background: #d93025;
+  color: #fff;
+  font-weight: 600;
+}
 
 @media (max-width: 760px) {
   .sidebar, .desktop-header, .desktop-section { display: none; }
