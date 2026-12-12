@@ -266,6 +266,14 @@ dialog::backdrop { background: rgb(32 33 36 / 55%); }
     background: #fff;
     border-bottom: 1px solid #e0e0e0;
   }
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .mobile-brand img { width: 28px; height: 24px; object-fit: contain; }
   .mobile-header h1 { margin: 0; font-size: 22px; font-weight: 500; }
   .mobile-menu, .mobile-search, .mobile-more {
     border: 0;
@@ -375,11 +383,29 @@ dialog::backdrop { background: rgb(32 33 36 / 55%); }
     background: #fff;
     box-shadow: 5px 0 18px rgb(0 0 0 / 20%);
   }
-  .drawer-profile { display: flex; align-items: center; gap: 12px; padding: 22px 18px; border-bottom: 1px solid #e0e0e0; }
+  .drawer-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 18px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .drawer-profile strong { font-size: 24px; font-weight: 500; }
   .drawer-avatar { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: #1a73e8; color: #fff; font-weight: 700; }
   .mobile-drawer nav { display: grid; padding: 14px 0; }
   .mobile-drawer nav a { display: flex; align-items: center; gap: 18px; padding: 15px 22px; color: #202124; text-decoration: none; }
   .mobile-drawer nav a span { width: 24px; font-size: 22px; color: #5f6368; }
-  .drawer-upload { margin: 18px 22px; padding: 10px 16px; border: 0; border-radius: 18px; background: #e8f0fe; color: #1a73e8; font-weight: 600; }
+  .drawer-upload {
+    width: 54px;
+    height: 54px;
+    margin: 18px 22px;
+    border: 1px solid #dadce0;
+    border-radius: 16px;
+    background: #fff;
+    color: #202124;
+    font-size: 30px;
+    font-weight: 300;
+    box-shadow: 0 1px 3px rgb(60 64 67 / 20%);
+  }
   .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / 35%); }
 }
