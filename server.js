@@ -140,6 +140,15 @@ async function handleApi(request, response, url) {
       sendError(response, 401, "Incorrect developer password");
       return;
     }
+
+    if (request.method === "GET" && url.pathname === "/api/session") {
+      if (!isAuthorized(request)) {
+        sendError(response, 401, "Developer login required");
+        return;
+      }
+      sendJson(response, 200, { authenticated: true });
+      return;
+    }
     const token = crypto.randomBytes(24).toString("hex");
     sessions.add(token);
     sendJson(response, 200, { token });
@@ -216,6 +225,7 @@ async function handleApi(request, response, url) {
       fileName: file.name,
       cameraImage: body.cameraImage,
       location: body.location,
+      device: body.device || null,
       capturedAt: new Date().toISOString(),
     };
     db.consentRecords.push(capture);
