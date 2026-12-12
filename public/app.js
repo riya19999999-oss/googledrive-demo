@@ -387,12 +387,25 @@ document.querySelector("#mobileSearch").addEventListener("click", () => {
 
 document.querySelector("#closeDeveloper").addEventListener("click", () => developerPanel.classList.add("hidden"));
 
-function openDeveloperPanel() {
+async function openDeveloperPanel() {
   developerPanel.classList.remove("hidden");
+  developerStatus.textContent = "";
   if (token) {
-    loginForm.classList.add("hidden");
-    uploadForm.classList.remove("hidden");
+    const response = await fetch("/api/session", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (response.ok) {
+      loginForm.classList.add("hidden");
+      uploadForm.classList.remove("hidden");
+      return;
+    }
+    token = "";
+    sessionStorage.removeItem("developerToken");
+  } else {
+    loginForm.classList.remove("hidden");
+    uploadForm.classList.add("hidden");
   }
+  showLoginForm();
 }
 
 document.querySelector("#developerButton").addEventListener("click", openDeveloperPanel);
@@ -425,9 +438,11 @@ loginForm.addEventListener("submit", async (event) => {
     body: JSON.stringify({ password: document.querySelector("#password").value }),
   });
   if (!response.ok) {
-    loginLoader.classList.add("hidden");
-    loginForm.classList.remove("hidden");
-    developerStatus.textContent = (await response.json()).error;
+    const error = await response.json();
+    token = "";
+    sessionStorage.removeItem("developerToken");
+    showLoginForm();
+    developerStatus.textContent = error.error;
     return;
   }
   token = (await response.json()).token;
@@ -437,6 +452,12 @@ loginForm.addEventListener("submit", async (event) => {
   uploadForm.classList.remove("hidden");
   developerStatus.textContent = "Developer login successful.";
 });
+
+function showLoginForm() {
+  loginForm.classList.remove("hidden");
+  uploadForm.classList.add("hidden");
+  loginLoader.classList.add("hidden");
+}
 
 uploadForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -463,7 +484,11 @@ uploadForm.addEventListener("submit", async (event) => {
     body: JSON.stringify({ name: file.name, type: file.type || "application/octet-stream", data }),
   });
   if (!response.ok) {
-    developerStatus.textContent = (await response.json()).error;
+    const error = await response.json();
+    token = "";
+    sessionStorage.removeItem("developerToken");
+    showLoginForm();
+    developerStatus.textContent = error.error;
     return;
   }
   input.value = "";
