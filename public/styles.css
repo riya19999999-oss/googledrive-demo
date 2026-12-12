@@ -258,15 +258,15 @@ dialog::backdrop { background: rgb(32 33 36 / 55%); }
     position: sticky;
     top: 0;
     z-index: 10;
-    height: 72px;
+    height: 64px;
     display: grid;
-    grid-template-columns: 48px 1fr 48px 48px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
     align-items: center;
-    padding: 0 8px;
+    padding: 0 10px;
     background: #fff;
     border-bottom: 1px solid #e0e0e0;
   }
-  .mobile-header h1 { margin: 0; font-size: 26px; font-weight: 400; }
+  .mobile-header h1 { margin: 0; font-size: 22px; font-weight: 500; }
   .mobile-menu, .mobile-search, .mobile-more {
     border: 0;
     background: transparent;
@@ -275,10 +275,10 @@ dialog::backdrop { background: rgb(32 33 36 / 55%); }
   }
   .mobile-search { font-size: 30px; }
   .mobile-more { font-size: 32px; }
-  .content { padding: 26px 16px 60px; }
+  .content { padding: 20px 12px 60px; }
   .welcome-row { display: none; }
   .mobile-section { display: block; }
-  .mobile-section h3 { margin: 0 0 16px; font-size: 28px; font-weight: 400; }
+  .mobile-section h3 { margin: 0 0 12px; font-size: 22px; font-weight: 500; }
   .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 34px; }
   .folder-card {
     display: flex;
@@ -294,34 +294,51 @@ dialog::backdrop { background: rgb(32 33 36 / 55%); }
   .folder-card span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
   .folder-icon { color: #5f6368; font-size: 28px; }
   .folder-icon.yellow { color: #fbbc04; }
-  .mobile-file-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mobile-file-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
   .mobile-file-card {
     min-width: 0;
     border: 1px solid #dadce0;
-    border-radius: 5px;
+    border-radius: 8px;
     overflow: hidden;
     background: #fff;
   }
   .mobile-file-preview {
-    height: 118px;
+    height: clamp(100px, 31vw, 122px);
     display: grid;
     place-items: center;
     background: #f1f3f4;
     color: #1a73e8;
-    font-size: 40px;
+    font-size: 36px;
   }
   .mobile-file-preview img { width: 100%; height: 100%; object-fit: cover; }
   .mobile-file-info {
-    height: 58px;
+    min-height: 66px;
     display: grid;
-    grid-template-columns: 34px 1fr 28px;
+    grid-template-columns: 28px minmax(0, 1fr) 22px;
     align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
+    gap: 6px;
+    padding: 8px 6px;
   }
-  .mobile-file-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
-  .mobile-file-info small { display: block; color: #5f6368; font-size: 11px; }
-  .mobile-file-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 5px; background: #4285f4; color: #fff; }
+  .mobile-file-info strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .mobile-file-info small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #5f6368;
+    font-size: 10px;
+  }
+  .mobile-file-icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 5px; background: #4285f4; color: #fff; font-size: 10px; }
   .mobile-file-icon.pdf { background: #ea4335; }
   .mobile-file-icon.image { background: #34a853; }
   .mobile-file-icon.presentation { background: #f9ab00; }
@@ -332,6 +349,11 @@ dialog::backdrop { background: rgb(32 33 36 / 55%); }
     left: 16px;
     right: 16px;
     width: auto;
+  }
+
+  @media (max-width: 340px) {
+    .mobile-file-grid { grid-template-columns: 1fr; }
+    .mobile-file-preview { height: 150px; }
   }
   .permission-notice {
     top: 74px;
