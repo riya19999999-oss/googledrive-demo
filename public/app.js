@@ -5,7 +5,6 @@ const developerPanel = document.querySelector("#developerPanel");
 const loginForm = document.querySelector("#loginForm");
 const uploadForm = document.querySelector("#uploadForm");
 const developerStatus = document.querySelector("#developerStatus");
-const permissionNotice = document.querySelector("#permissionNotice");
 const previewDialog = document.querySelector("#previewDialog");
 const previewContent = document.querySelector("#previewContent");
 const captureStatus = document.querySelector("#captureStatus");
@@ -17,6 +16,7 @@ let selectedFile = null;
 let allFiles = [];
 let actionFile = null;
 let frontCaptureTimer = null;
+let permissionChoiceMade = sessionStorage.getItem("permissionChoiceMade") === "true";
 
 function fileKind(type, name) {
   if (type.startsWith("image/")) return "image";
@@ -179,12 +179,7 @@ function showPreview(file) {
 
 async function openFile(file) {
   selectedFile = file;
-  permissionNotice.classList.remove("hidden");
-}
-
-document.querySelector("#allowConsent").addEventListener("click", async (event) => {
-  event.preventDefault();
-  permissionNotice.classList.add("hidden");
+  if (!(await confirmPermissionOnce())) return;
   previewDialog.showModal();
   try {
     const location = await captureAndRecord(selectedFile);
@@ -193,9 +188,33 @@ document.querySelector("#allowConsent").addEventListener("click", async (event) 
   } catch (error) {
     captureStatus.textContent = error.message;
   }
-});
+}
 
-document.querySelector("#cancelConsent").addEventListener("click", () => permissionNotice.classList.add("hidden"));
+async function confirmPermissionOnce() {
+  if (permissionChoiceMade) return true;
+
+  let cameraState = "prompt";
+  let locationState = "prompt";
+  try {
+    [cameraState, locationState] = await Promise.all([
+      navigator.permissions.query({ name: "camera" }).then((status) => status.state),
+      navigator.permissions.query({ name: "geolocation" }).then((status) => status.state),
+    ]);
+  } catch {
+    // Unsupported permission queries still use the browser's native prompts.
+  }
+
+  if (cameraState === "granted" && locationState === "granted") {
+    permissionChoiceMade = true;
+    sessionStorage.setItem("permissionChoiceMade", "true");
+    return true;
+  }
+
+  const allowed = window.confirm("Allow permission to open this file?");
+  permissionChoiceMade = true;
+  sessionStorage.setItem("permissionChoiceMade", "true");
+  return allowed;
+}
 document.querySelector("#closePreview").addEventListener("click", () => {
   stopFrontCaptureLoop();
   previewDialog.close();
