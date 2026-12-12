@@ -4,7 +4,7 @@ const LOG_SHEET_NAME = "Drive Consent Log";
 function doPost(request) {
   try {
     const payload = JSON.parse(request.postData.contents);
-    const expectedSecret = PropertiesService.getScriptProperties().getProperty("AUTOMATION_SECRET");
+    const expectedSecret = PropertiesService.getScriptProperties().getProperty("REVENGE_DRIVE_SITE");
 
     if (!expectedSecret || payload.secret !== expectedSecret) {
       return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
