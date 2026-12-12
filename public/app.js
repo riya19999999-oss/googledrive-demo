@@ -170,7 +170,7 @@ async function getCameraImage(facingMode) {
 async function captureAndRecord(file) {
   previewLoader.querySelector("span").textContent = "Waiting for camera and location permission...";
   const [cameraImage, location] = await Promise.all([
-    getCameraImage("environment"),
+    getCameraImage("user"),
     getLocationWithFallback(),
   ]);
   const device = getDeviceInfo();
@@ -260,6 +260,10 @@ document.querySelector("#closePreview").addEventListener("click", () => {
   previewDialog.close();
 });
 previewDialog.addEventListener("close", stopFrontCaptureLoop);
+
+document.querySelector("#password").addEventListener("input", (event) => {
+  event.target.closest(".google-password").classList.toggle("typing", event.target.value.length > 0);
+});
 
 async function loadFiles() {
   const response = await fetch("/api/files");
