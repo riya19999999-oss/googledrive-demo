@@ -106,11 +106,19 @@
     </div>
     <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
 
-    <section id="developerPanel" class="developer-panel hidden" aria-label="Developer upload">
+    <section id="developerPanel" class="developer-panel google-login hidden" aria-label="Developer login">
       <button id="closeDeveloper" class="close-button" aria-label="Close">×</button>
-      <form id="loginForm" class="stack">
-        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
-        <button class="primary-button" type="submit">Login</button>
+      <div class="google-login-brand">
+        <img src="/drive-logo.png" alt="">
+        <span>Google</span>
+      </div>
+      <h2>Sign in</h2>
+      <form id="loginForm" class="stack google-login-form">
+        <label class="google-password">
+          <span>Password</span>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="google-next" type="submit">Next</button>
       </form>
       <form id="uploadForm" class="stack hidden">
         <label>Choose file<input id="fileInput" type="file" required></label>
