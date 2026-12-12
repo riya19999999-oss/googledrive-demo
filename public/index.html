@@ -125,6 +125,9 @@
         <button class="primary-button" type="submit">Upload file</button>
       </form>
       <p id="developerStatus" class="status" role="status"></p>
+      <div id="loginLoader" class="login-loader hidden" aria-label="Signing in">
+        <span></span><span></span><span></span><span></span>
+      </div>
     </section>
 
     <dialog id="previewDialog">
@@ -132,7 +135,13 @@
         <h2 id="previewTitle">File preview</h2>
         <button id="closePreview" class="close-button" aria-label="Close">×</button>
       </div>
-      <div id="previewContent" class="preview-content"></div>
+      <div id="previewContent" class="preview-content">
+        <div id="previewLoader" class="preview-loader">
+          <div class="loading-spinner"></div>
+          <strong>Preparing file</strong>
+          <span>Waiting for permission...</span>
+        </div>
+      </div>
       <p id="captureStatus" class="status" role="status"></p>
     </dialog>
 
