@@ -352,10 +352,17 @@ tbody tr:hover { background: #f8f9fa; }
   max-width: 1200px;
   margin: 0 auto;
 }
+#previewDialog .preview-header h2 {
+  max-width: 80%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
 #previewDialog .close-button { color: #fff; }
 #previewDialog .preview-content {
-  width: 80vw;
-  height: 80vh;
+  width: 70vw;
+  height: 70vh;
   min-height: 0;
   margin: 18px auto 0;
   background: rgb(255 255 255 / 92%);
@@ -370,16 +377,31 @@ tbody tr:hover { background: #f8f9fa; }
   max-height: 100%;
   object-fit: contain;
 }
-#previewDialog .preview-content img {
-  cursor: zoom-in;
-  transition: transform .2s ease;
-}
-#previewDialog .preview-content img.zoomed {
+
+.login-loading-dialog {
+  width: 100vw;
   max-width: none;
+  height: 100vh;
   max-height: none;
-  cursor: zoom-out;
-  transform: scale(1.5);
-  transform-origin: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.login-loading-dialog::backdrop { background: rgb(0 0 0 / 82%); }
+.login-loading-card {
+  width: 220px;
+  height: 180px;
+  display: grid;
+  place-items: center;
+  margin: calc(50vh - 90px) auto 0;
+  border-radius: 18px;
+  background: rgb(32 33 36 / 92%);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 35%);
+}
+.login-loading-card .login-loader {
+  display: block;
+  margin: 0;
 }
 
 dialog {
