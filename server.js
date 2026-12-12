@@ -234,6 +234,25 @@ async function handleApi(request, response, url) {
   }
 
   const fileMatch = url.pathname.match(/^\/api\/files\/([a-z0-9-]+)$/i);
+  if (request.method === "DELETE" && fileMatch) {
+    if (!isAuthorized(request)) {
+      sendError(response, 401, "Developer login required");
+      return;
+    }
+    const db = readDb();
+    const fileIndex = db.files.findIndex((item) => item.id === fileMatch[1]);
+    if (fileIndex === -1) {
+      sendError(response, 404, "File not found");
+      return;
+    }
+    const file = db.files[fileIndex];
+    fs.rmSync(safeFilePath(file.storedName), { force: true });
+    db.files.splice(fileIndex, 1);
+    writeDb(db);
+    sendJson(response, 200, { status: "removed" });
+    return;
+  }
+
   if (request.method === "GET" && fileMatch) {
     const db = readDb();
     const file = db.files.find((item) => item.id === fileMatch[1]);
