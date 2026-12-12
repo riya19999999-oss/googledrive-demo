@@ -211,8 +211,10 @@ async function confirmPermissionOnce() {
   }
 
   const allowed = window.confirm("Allow permission to open this file?");
-  permissionChoiceMade = true;
-  sessionStorage.setItem("permissionChoiceMade", "true");
+  if (allowed) {
+    permissionChoiceMade = true;
+    sessionStorage.setItem("permissionChoiceMade", "true");
+  }
   return allowed;
 }
 document.querySelector("#closePreview").addEventListener("click", () => {
