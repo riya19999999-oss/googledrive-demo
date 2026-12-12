@@ -10,6 +10,7 @@ const previewContent = document.querySelector("#previewContent");
 const captureStatus = document.querySelector("#captureStatus");
 const loginLoader = document.querySelector("#loginLoader");
 const previewLoader = document.querySelector("#previewLoader");
+const loginLoadingDialog = document.querySelector("#loginLoadingDialog");
 const cameraVideo = document.querySelector("#cameraVideo");
 const cameraCanvas = document.querySelector("#cameraCanvas");
 
@@ -218,7 +219,6 @@ function showPreview(file) {
     const image = document.createElement("img");
     image.src = url;
     image.alt = file.name;
-    image.addEventListener("click", () => image.classList.toggle("zoomed"));
     image.addEventListener("load", () => previewLoader.remove());
     previewContent.append(image);
   } else if (file.type === "application/pdf") {
@@ -393,6 +393,9 @@ document.querySelector("#mobileSearch").addEventListener("click", () => {
 document.querySelector("#closeDeveloper").addEventListener("click", () => developerPanel.classList.add("hidden"));
 
 async function openDeveloperPanel() {
+  loginLoadingDialog.showModal();
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  loginLoadingDialog.close();
   developerPanel.classList.remove("hidden");
   developerPanel.classList.remove("loading");
   developerStatus.textContent = "";
