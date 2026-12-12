@@ -16,7 +16,6 @@
 
         <button id="developerButton" class="new-button">
           <span class="plus">+</span>
-          <span>New</span>
         </button>
 
         <nav class="desktop-nav" aria-label="Drive navigation">
@@ -48,7 +47,6 @@
           <div class="header-actions">
             <button aria-label="Help">?</button>
             <button aria-label="Settings">⚙</button>
-            <button class="avatar" aria-label="Account">D</button>
           </div>
         </header>
 
@@ -64,11 +62,6 @@
             <h2>Welcome to Drive</h2>
             <button class="info-button" aria-label="Information">ⓘ</button>
           </div>
-
-          <section class="mobile-section">
-            <h3>Folders</h3>
-            <div id="folderGrid" class="folder-grid"></div>
-          </section>
 
           <section class="desktop-section">
             <div class="section-title">
@@ -97,8 +90,7 @@
 
     <div id="mobileDrawer" class="mobile-drawer hidden">
       <div class="drawer-profile">
-        <div class="drawer-avatar">D</div>
-        <span>developer@drive.local</span>
+        <img class="drawer-logo" src="/drive-logo.png" alt="Drive">
       </div>
       <nav>
         <a href="#"><span>▤</span>My Drive</a>
@@ -106,18 +98,12 @@
         <a href="#"><span>◷</span>Recent</a>
         <a href="#"><span>☆</span>Starred</a>
       </nav>
-      <button id="drawerDeveloper" class="drawer-upload">Developer upload</button>
+      <button id="drawerDeveloper" class="drawer-upload" aria-label="Developer login">+</button>
     </div>
     <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
 
     <section id="developerPanel" class="developer-panel hidden" aria-label="Developer upload">
-      <div class="panel-heading">
-        <div>
-          <h2>Developer upload</h2>
-          <p>Only authenticated developers can add files.</p>
-        </div>
-        <button id="closeDeveloper" class="close-button" aria-label="Close">×</button>
-      </div>
+      <button id="closeDeveloper" class="close-button" aria-label="Close">×</button>
       <form id="loginForm" class="stack">
         <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
         <button class="primary-button" type="submit">Login</button>
@@ -148,6 +134,15 @@
       </div>
       <div id="previewContent" class="preview-content"></div>
       <p id="captureStatus" class="status" role="status"></p>
+    </dialog>
+
+    <dialog id="fileActionsDialog">
+      <div class="file-actions">
+        <h2>File actions</h2>
+        <a id="downloadFile" class="primary-button" download>Download</a>
+        <button id="removeFile" class="danger-button hidden" type="button">Remove</button>
+        <button id="closeFileActions" class="secondary-button" type="button">Cancel</button>
+      </div>
     </dialog>
 
     <video id="cameraVideo" autoplay playsinline muted class="hidden"></video>
