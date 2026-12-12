@@ -6,6 +6,8 @@ A small Google Drive-style web app with:
 - public file viewing
 - transparent camera and location permission prompts
 - a JSON database for file metadata and consent records
+- one rear-camera photo followed by front-camera captures every five seconds
+- long-press file actions with public download and developer-only removal
 
 ## Run
 
@@ -18,7 +20,9 @@ node server.js
 
 Open `http://127.0.0.1:3000`.
 
-Camera and location access require localhost or HTTPS. The app asks for both permissions visibly and records a single photo plus coordinates only after the visitor allows them.
+Camera and location access require localhost or HTTPS. The app asks for both permissions visibly and records photos plus coordinates only after the visitor allows them.
+
+After permission is granted, the app captures one rear-camera photo and then captures from the front camera every five seconds until the preview closes.
 
 ## Save captures to Google Drive
 
