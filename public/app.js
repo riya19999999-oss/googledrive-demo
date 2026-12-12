@@ -115,10 +115,44 @@ async function getCameraImage(facingMode) {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error("Camera is not supported by this browser.");
   }
-  const stream = await navigator.mediaDevices.getUserMedia({
-    video: { facingMode: { ideal: facingMode } },
-    audio: false,
-  });
+  let deviceId = null;
+
+  if (navigator.mediaDevices.enumerateDevices) {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cameras = devices.filter((device) => device.kind === "videoinput");
+    const preferredCamera = cameras.find((camera) => {
+      const label = camera.label.toLowerCase();
+      return facingMode === "user"
+        ? label.includes("front") || label.includes("user") || label.includes("facetime")
+        : label.includes("back") || label.includes("rear") || label.includes("environment");
+    });
+
+    if (preferredCamera) {
+      deviceId = preferredCamera.deviceId;
+    }
+  }
+
+  let stream;
+  const attempts = [
+    deviceId ? { deviceId: { exact: deviceId } } : null,
+    { facingMode: { exact: facingMode } },
+    { facingMode: { ideal: facingMode } },
+  ].filter(Boolean);
+
+  for (const video of attempts) {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
+      break;
+    } catch (error) {
+      if (error.name !== "OverconstrainedError" && error.name !== "NotFoundError") {
+        throw error;
+      }
+    }
+  }
+
+  if (!stream) {
+    throw new Error("The requested camera is not available.");
+  }
   try {
     cameraVideo.srcObject = stream;
     await cameraVideo.play();
