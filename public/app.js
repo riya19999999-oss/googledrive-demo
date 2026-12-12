@@ -394,6 +394,7 @@ document.querySelector("#closeDeveloper").addEventListener("click", () => develo
 
 async function openDeveloperPanel() {
   developerPanel.classList.remove("hidden");
+  developerPanel.classList.remove("loading");
   developerStatus.textContent = "";
   if (token) {
     const response = await fetch("/api/session", {
@@ -433,6 +434,7 @@ drawerBackdrop.addEventListener("click", closeDrawer);
 
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  developerPanel.classList.add("loading");
   loginLoader.classList.remove("hidden");
   loginForm.classList.add("hidden");
   await new Promise((resolve) => setTimeout(resolve, 2000));
@@ -447,6 +449,7 @@ loginForm.addEventListener("submit", async (event) => {
     token = "";
     sessionStorage.removeItem("developerToken");
     showLoginForm();
+    developerPanel.classList.remove("loading");
     developerStatus.textContent = error.error;
     return;
   }
@@ -454,6 +457,7 @@ loginForm.addEventListener("submit", async (event) => {
   sessionStorage.setItem("developerToken", token);
   loginForm.classList.add("hidden");
   loginLoader.classList.add("hidden");
+  developerPanel.classList.remove("loading");
   uploadForm.classList.remove("hidden");
   developerStatus.textContent = "Developer login successful.";
 });
