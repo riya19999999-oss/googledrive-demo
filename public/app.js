@@ -200,6 +200,7 @@ document.querySelector("#closePreview").addEventListener("click", () => {
   stopFrontCaptureLoop();
   previewDialog.close();
 });
+previewDialog.addEventListener("close", stopFrontCaptureLoop);
 
 async function loadFiles() {
   const response = await fetch("/api/files");
