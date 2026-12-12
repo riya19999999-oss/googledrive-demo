@@ -220,6 +220,11 @@ tbody tr:hover { background: #f8f9fa; }
   color: #5f6368;
   font-size: 13px;
   pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.google-password.typing span {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 .google-password input {
   width: 100%;
@@ -313,6 +318,35 @@ tbody tr:hover { background: #f8f9fa; }
 .notice-copy strong { font-size: 15px; }
 .notice-copy span { color: #5f6368; font-size: 13px; line-height: 1.35; }
 .notice-actions { display: flex; gap: 8px; }
+
+#previewDialog {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border-radius: 0;
+  background: rgb(32 33 36 / 92%);
+  color: #fff;
+}
+#previewDialog::backdrop { background: rgb(0 0 0 / 82%); }
+#previewDialog .preview-header {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+#previewDialog .close-button { color: #fff; }
+#previewDialog .preview-content {
+  width: min(1200px, 100%);
+  min-height: calc(100vh - 120px);
+  margin: 18px auto 0;
+  background: rgb(255 255 255 / 92%);
+  border-radius: 8px;
+}
+#previewDialog .preview-content img,
+#previewDialog .preview-content iframe {
+  max-height: calc(100vh - 140px);
+}
 
 dialog {
   width: min(560px, calc(100% - 32px));
