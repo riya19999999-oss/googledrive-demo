@@ -218,6 +218,7 @@ function showPreview(file) {
     const image = document.createElement("img");
     image.src = url;
     image.alt = file.name;
+    image.addEventListener("click", () => image.classList.toggle("zoomed"));
     image.addEventListener("load", () => previewLoader.remove());
     previewContent.append(image);
   } else if (file.type === "application/pdf") {
